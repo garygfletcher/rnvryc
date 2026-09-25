@@ -2,36 +2,42 @@ const menuToggle = document.querySelector('.menu-toggle');
 const navigation = document.querySelector('.primary-nav');
 const navGroups = document.querySelectorAll('.nav-group');
 
-menuToggle.addEventListener('click', () => {
-  const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
-  menuToggle.setAttribute('aria-expanded', String(!isOpen));
-  navigation.classList.toggle('open', !isOpen);
-  document.body.style.overflow = isOpen ? '' : 'hidden';
-});
+if (menuToggle && navigation) {
+  menuToggle.addEventListener('click', () => {
+    const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
+    menuToggle.setAttribute('aria-expanded', String(!isOpen));
+    navigation.classList.toggle('open', !isOpen);
+    document.body.style.overflow = isOpen ? '' : 'hidden';
+  });
+}
 
 navGroups.forEach((group) => {
   const button = group.querySelector('button');
+  if (!button) return;
+
   button.addEventListener('click', () => {
     const isOpen = group.classList.contains('open');
     navGroups.forEach((item) => {
       item.classList.remove('open');
-      item.querySelector('button').setAttribute('aria-expanded', 'false');
+      item.querySelector('button')?.setAttribute('aria-expanded', 'false');
     });
     group.classList.toggle('open', !isOpen);
     button.setAttribute('aria-expanded', String(!isOpen));
   });
 });
 
-navigation.querySelectorAll('a').forEach((link) => {
-  link.addEventListener('click', () => {
-    menuToggle.setAttribute('aria-expanded', 'false');
-    navigation.classList.remove('open');
-    document.body.style.overflow = '';
+if (menuToggle && navigation) {
+  navigation.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => {
+      menuToggle.setAttribute('aria-expanded', 'false');
+      navigation.classList.remove('open');
+      document.body.style.overflow = '';
+    });
   });
-});
+}
 
 window.addEventListener('resize', () => {
-  if (window.innerWidth > 1050) {
+  if (menuToggle && navigation && window.innerWidth > 1050) {
     menuToggle.setAttribute('aria-expanded', 'false');
     navigation.classList.remove('open');
     document.body.style.overflow = '';
