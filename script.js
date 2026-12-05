@@ -51,7 +51,7 @@ if (!reduceMotion && 'IntersectionObserver' in window) {
 
   const revealGroups = [
     ['.admiral-feature', 'reveal reveal-left'],
-    ['.club-overview', 'reveal reveal-right'],
+    ['.club-overview', 'reveal'],
     ['.programme-image', 'reveal reveal-image'],
     ['.programme-content', 'reveal'],
     ['.benefits-heading', 'reveal'],
